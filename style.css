@@ -1,0 +1,581 @@
+/* =========================================
+   1. الأساسيات
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    color: #212529;
+    background-color: #ffffff;
+    padding-top: 64px;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   2. القائمة العلوية بنظام Flexbox
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    background-color: #212529;
+    color: #ffffff;
+    padding: 12px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.nav-menu-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* زر والقائمة المنسدلة لـ احجز طاولة (بالضغط فقط) */
+.dropdown {
+    position: relative;
+}
+
+#drop-check {
+    display: none;
+}
+
+.btn-green {
+    background-color: #198754;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-green:hover {
+    background-color: #157347;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    background-color: #ffffff;
+    min-width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    list-style: none;
+    padding: 8px;
+    border: 1px solid #eee;
+    z-index: 1050;
+}
+
+#drop-check:checked ~ .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 9px 14px;
+    color: #212529;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background-color: #e9f7ef;
+    color: #198754;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: #dee2e6;
+    margin: 6px 0;
+}
+
+/* =========================================
+   3. الواجهة الرئيسية المتحركة تلقائياً وبالأسهم
+   ========================================= */
+.carousel {
+    position: relative;
+    height: 75vh;
+    min-height: 420px;
+    overflow: hidden;
+    background-color: #111;
+}
+
+.carousel input[type="radio"] {
+    display: none;
+}
+
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease;
+}
+
+.carousel-item.s1 { animation: autoSlide 12s infinite 0s; }
+.carousel-item.s2 { animation: autoSlide 12s infinite 4s; }
+.carousel-item.s3 { animation: autoSlide 12s infinite 8s; }
+
+@keyframes autoSlide {
+    0% { opacity: 0; visibility: hidden; }
+    5% { opacity: 1; visibility: visible; z-index: 2; }
+    33% { opacity: 1; visibility: visible; z-index: 2; }
+    38% { opacity: 0; visibility: hidden; z-index: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+#s2:checked ~ .carousel-inner .carousel-item,
+#s3:checked ~ .carousel-inner .carousel-item {
+    animation: none;
+}
+
+#s2:checked ~ .carousel-inner .s2,
+#s3:checked ~ .carousel-inner .s3 {
+    opacity: 1;
+    visibility: visible;
+    z-index: 3;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45);
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+
+.carousel-caption h1, .carousel-caption h2 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+}
+
+.carousel-caption p {
+    font-size: 1.2rem;
+    color: #f1f1f1;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+    user-select: none;
+}
+
+.arrow:hover { background: #198754; }
+.arrow.prev { right: 20px; }
+.arrow.next { left: 20px; }
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+
+/* =========================================
+   4. بطاقات قائمة الطعام بنظام CSS Grid
+   ========================================= */
+.section-padding {
+    padding: 70px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.text-muted {
+    color: #6c757d;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    font-size: 0.92rem;
+    color: #6c757d;
+    flex-grow: 1;
+    margin-bottom: 18px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price {
+    color: #198754;
+    font-weight: bold;
+    font-size: 1.15rem;
+}
+
+.btn-outline-green {
+    border: 1px solid #198754;
+    color: #198754;
+    background: transparent;
+    padding: 5px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-outline-green:hover {
+    background: #198754;
+    color: #fff;
+}
+
+/* =========================================
+   5. قسم قصتنا (Flexbox: صورة صغيرة بجانب الكلام)
+   ========================================= */
+.bg-light {
+    background-color: #f8f9fa;
+}
+
+.about-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.about-img-wrap {
+    flex: 0.85;
+    text-align: center;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 370px;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.about-content {
+    flex: 1.15;
+}
+
+.about-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.features-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.features-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.check-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background-color: #198754;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+/* =========================================
+   6. قسم احجز طاولتك ونافذة الحجز (Modal)
+   ========================================= */
+.cta-box {
+    text-align: center;
+    padding: 70px 0;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s;
+    z-index: 2000;
+    padding: 15px;
+}
+
+.modal:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-dialog {
+    background: #fff;
+    width: 100%;
+    max-width: 460px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.close-btn {
+    text-decoration: none;
+    color: #666;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-control, .form-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-row > div {
+    flex: 1;
+}
+
+/* =========================================
+   7. التذييل (3 أعمدة متجاوبة)
+   ========================================= */
+footer {
+    background-color: #212529;
+    color: #ffffff;
+    padding: 50px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+footer h5 {
+    color: #198754;
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+}
+
+footer ul {
+    list-style: none;
+    color: #adb5bd;
+    font-size: 0.92rem;
+}
+
+footer ul li {
+    margin-bottom: 8px;
+}
+
+.social-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #343a40;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    color: #adb5bd;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   8. التجاوب مع الجوال والتابلت
+   ========================================= */
+@media (max-width: 991px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-flex { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+    .menu-grid, .footer-grid { grid-template-columns: 1fr; }
+    .nav-flex { flex-direction: column; gap: 10px; }
+    .navbar-nav { gap: 12px; font-size: 0.85rem; }
+}
+
+.card, .card:hover {
+    transform: none !important;
+    transition: none !important;
+}
